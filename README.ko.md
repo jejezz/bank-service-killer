@@ -68,7 +68,7 @@ Windows와 Flutter 데스크톱 도구(Visual Studio C++ 워크로드)가 필요
 
 ## 크레딧
 
-- 글꼴: [서울남산체](https://www.seoul.go.kr/seoul/font.do) (서울특별시)
+- 글꼴: [고운돋움](https://github.com/yangheeryu/Gowun-Dodum) (SIL OFL)
 - 아이콘: [Icons8](https://icons8.com)
 
 ## 라이선스
