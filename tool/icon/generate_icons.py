@@ -7,6 +7,7 @@
     python3 tool/icon/generate_icons.py path/to/cat.png --app-id x --prop-tile
     python3 tool/icon/generate_icons.py path/to/cat.png --app-id x --hue 148  # fixed hue
     python3 tool/icon/generate_icons.py path/to/cat.png   # settings from assets/icon/cat.json
+    python3 tool/icon/generate_icons.py --tray-only       # assets/icon/tray_icon.ico alone
 
 From jejezz/application-release-templates common/ @ conventions-v1 — merges
 allwinner-phoenix's macOS/Windows/Linux scripts with saturn-mobile's
@@ -34,6 +35,10 @@ Writes, for each platform folder that exists:
   Linux    app_icon.png 512px     same as Windows
   iOS      AppIcon.appiconset     square plate, glyph 76%, NO alpha channel
                                   (App Store Connect rejects one)
+  Tray     assets/icon/tray_icon.ico  the app's prop glyph alone (its badge,
+                                  on the dark tile with prop_tile), no cat —
+                                  at 16-24px in the notification area the cat
+                                  left the prop too small to make out
   Android  legacy mipmaps + adaptive icon (gradient background layer, glyph
            foreground inside the 66/108 safe zone)
 
@@ -305,6 +310,18 @@ def write_windows(glyph: Image.Image) -> None:
     print(f'Windows  {out.relative_to(ROOT)} ({"/".join(map(str, WINDOWS_ICON_SIZES))}, no plate)')
 
 
+def write_tray(prop: Image.Image) -> None:
+    """Notification-area icon: the prop badge alone, without the cat. Needs
+    only source_glyph.png, so it builds without the paid cat artwork."""
+    if PROP_TILE or is_plain_light(prop):
+        prop = backed(prop)
+    out = ICON_DIR / 'tray_icon.ico'
+    frames = [windows_icon(prop, s) for s in WINDOWS_ICON_SIZES]
+    frames[0].save(out, format='ICO', sizes=[(s, s) for s in WINDOWS_ICON_SIZES],
+                   append_images=frames[1:])
+    print(f'Tray     {out.relative_to(ROOT)} (prop badge only, no cat)')
+
+
 def write_linux(icon: Image.Image) -> None:
     runner = ROOT / 'linux/runner'
     if not runner.exists():
@@ -409,6 +426,12 @@ def cat_options(args: list[str]) -> tuple[str | None, float | None, bool, list[s
 def main() -> None:
     global APP_HUE, PROP_COMPOSED, PROP_TILE
     app_id, hue, PROP_TILE, args = cat_options(sys.argv[1:])
+    prop_path = ICON_DIR / 'source_glyph.png'
+    if '--tray-only' in args:
+        if not prop_path.exists():
+            raise SystemExit(f'prop glyph not found: {prop_path}')
+        write_tray(Image.open(prop_path).convert('RGBA'))
+        return
     if app_id is not None:
         APP_HUE = hue if hue is not None else hue_for(app_id)
         print(f'cat mode  app id {app_id!r} → hue {round(APP_HUE * 360)}° '
@@ -420,7 +443,7 @@ def main() -> None:
     elif (ICON_DIR / 'source_glyph.svg').exists():
         source = ICON_DIR / 'source_glyph.svg'
     else:
-        source = ICON_DIR / 'source_glyph.png'
+        source = prop_path
     if not source.exists():
         raise SystemExit(f'source glyph not found: {source}')
     if source.suffix.lower() == '.svg':
@@ -428,7 +451,8 @@ def main() -> None:
     glyph = Image.open(source).convert('RGBA')
     if glyph.getbbox() is None:
         raise SystemExit(f'source glyph is fully transparent: {source}')
-    prop_path = ICON_DIR / 'source_glyph.png'
+    if prop_path.exists():
+        write_tray(Image.open(prop_path).convert('RGBA'))
     if APP_HUE is not None and prop_path.exists():
         glyph = cat_with_prop(glyph, Image.open(prop_path).convert('RGBA'))
         PROP_COMPOSED = True

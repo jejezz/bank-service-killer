@@ -221,7 +221,7 @@ class _AppState extends State<App> with WidgetsBindingObserver, WindowListener, 
   // ── 상주(트레이) ─────────────────────────────────────────────
 
   Future<void> _initTray() async {
-    await trayManager.setIcon('assets/icon/app_icon.ico');
+    await trayManager.setIcon('assets/icon/tray_icon.ico');
     await trayManager.setToolTip(AppIdentity.displayName);
     await _updateTray();
   }
