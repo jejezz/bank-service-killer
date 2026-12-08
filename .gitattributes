@@ -3,3 +3,4 @@
 catalog/catalog.json text eol=lf
 catalog/catalog.json.sig text eol=lf
 catalog/public_key.txt text eol=lf
+*.sh text eol=lf

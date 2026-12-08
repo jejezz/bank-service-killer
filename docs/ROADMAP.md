@@ -81,4 +81,4 @@ VeraPort(통합설치), AnySign(공동인증), TouchEn nxFirewall(방화벽), To
 - **서명 키 백업**: 공개키를 두 개(주 키·백업 키) 받아들여, 주 키를 잃어도 앱을 다시 배포하지 않게 해요. 큐레이터가 늘면 GitHub Actions 서명으로 옮기는 것도 검토해요.
 - **카탈로그 채우기**: 사용자 신고(GitHub 이슈, `catalog` 라벨)를 확인해 `catalog/catalog.json`에 반영하고 `version`을 올려 서명해요.
 - **설치 프로그램 코드 서명**: SmartScreen 경고를 줄이려면 필요해요.
-- **릴리스 워크플로에 테스트·분석 단계 추가**: 지금은 빌드만 해요.
+- **릴리스에 테스트·분석 단계 추가**: 릴리스는 로컬 `scripts/package.sh`로 만들고, 지금은 빌드만 해요 (`app_before_build`에 넣을 수 있어요).

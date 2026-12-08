@@ -64,7 +64,7 @@ flutter run -d windows
 
 You need Windows with the Flutter desktop toolchain (Visual Studio C++ workload). The app requests administrator rights, so run `flutter run` from an elevated terminal.
 
-Releasing: `scripts/bump-version.sh patch`, merge, then tag `vX.Y.Z` — CI builds and publishes the Windows installer. Rules: [application-release-templates/conventions](https://github.com/jejezz/application-release-templates/tree/main/conventions).
+Releasing: `scripts/bump-version.sh patch`, merge, then tag `vX.Y.Z` and run `scripts/package.sh --upload vX.Y.Z` on Windows (Git Bash) and publish the draft release. Rules: [application-release-templates/conventions](https://github.com/jejezz/application-release-templates/tree/main/conventions).
 
 ## Credits
 
