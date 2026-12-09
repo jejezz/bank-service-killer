@@ -64,7 +64,7 @@ flutter run -d windows
 
 Windows와 Flutter 데스크톱 도구(Visual Studio C++ 워크로드)가 필요합니다. 앱이 관리자 권한을 요청하므로 `flutter run`은 관리자 터미널에서 실행하세요.
 
-릴리스: `scripts/bump-version.sh patch` → 병합 → `vX.Y.Z` 태그. Windows의 Git Bash에서 `scripts/package.sh --upload vX.Y.Z`를 실행해 초안 릴리스에 올린 뒤 게시합니다. 규칙: [application-release-templates/conventions](https://github.com/jejezz/application-release-templates/tree/main/conventions).
+릴리스: `scripts/bump-version.sh patch` → 병합 → `vX.Y.Z` 태그. CI가 Windows 설치 프로그램을 빌드해서 올립니다. 규칙: [application-release-templates/conventions](https://github.com/jejezz/application-release-templates/tree/main/conventions).
 
 ## 크레딧
 
