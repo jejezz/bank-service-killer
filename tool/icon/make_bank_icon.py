@@ -161,8 +161,23 @@ def bare(glyph: Image.Image) -> Image.Image:
     return gi.centre(Image.new('RGBA', (gi.MASTER, gi.MASTER), (0, 0, 0, 0)), gi.fit(glyph, gi.MASTER))
 
 
+def write_tray() -> None:
+    """트레이 아이콘: 도장 없이 방패 글리프만(판 없음). 작업 표시줄에서 모양이 가장 크게 보인다."""
+    page = Image.new('RGBA', (SS, SS), (0, 0, 0, 0))
+    shape(Pen(ImageDraw.Draw(page)))
+    page = page.rotate(6, resample=Image.BICUBIC, center=(90 * K, 90 * K))
+    art = page.crop(page.getbbox())
+    big = gi.centre(Image.new('RGBA', (gi.MASTER, gi.MASTER), (0, 0, 0, 0)), gi.fit(art, gi.MASTER))
+    sizes = [16, 20, 24, 32, 40, 48, 64, 128, 256]
+    out = gi.ICON_DIR / 'tray_icon.ico'
+    frames = [big.resize((n, n), Image.LANCZOS) for n in sizes]
+    frames[-1].save(out, format='ICO', sizes=[(n, n) for n in sizes], append_images=frames[:-1])
+    print('tray     assets/icon/tray_icon.ico (glyph only, no stamp, no plate)')
+
+
 def main() -> None:
     glyph = draw_glyph()
+    write_tray()
     gi.ICON_DIR.mkdir(parents=True, exist_ok=True)
     glyph.save(gi.ICON_DIR / 'source_glyph.png')
     print('glyph    assets/icon/source_glyph.png')
