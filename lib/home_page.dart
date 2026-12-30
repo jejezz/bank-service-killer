@@ -29,7 +29,7 @@ import 'settings/settings_dialog.dart';
 import 'startup_manager.dart';
 import 'theme/app_theme.dart';
 import 'watch_item.dart';
-import 'window/focus_tint.dart';
+import 'window/app_bar_title.dart';
 
 /// 감시 항목 + 실제 서비스 조회 결과.
 class SvcRow {
@@ -753,8 +753,7 @@ class _HomePageState extends State<HomePage> {
         autofocus: true,
         child: Scaffold(
           appBar: AppBar(
-            flexibleSpace: const FocusTint(),
-            title: const Text('Bank Service Killer'),
+            title: const AppBarTitle(),
             actions: [
               IconButton(
                 tooltip: l.refreshTooltip,

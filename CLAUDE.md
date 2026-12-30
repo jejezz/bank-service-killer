@@ -9,3 +9,7 @@ https://github.com/jejezz/application-release-templates/tree/main/conventions
 금융보안·키보드보안 같은 상주 서비스를 뱅킹할 때만 켜고 끄고, 실제로 on/off 되었는지 검증하는 **Windows 전용** Flutter 앱.
 macOS/Linux 플랫폼은 만들지 않는다 (릴리스 워크플로도 Windows 잡만 둔다). 서비스 제어에 관리자 권한이 필요해 `runner.exe.manifest`가 `requireAdministrator`를 요청한다.
 서비스 제어는 `sc.exe`/PowerShell/`reg.exe` 호출 (`lib/service_manager.dart`), 감시 목록은 `%APPDATA%\BankServiceKiller\watchlist.json`.
+
+## 제목 표시줄과 앱 바
+
+- 공통 규약 `conventions/title-bar.md` 적용(2026-12-30). OS가 그리는 제목 표시줄을 바로 아래 앱 바와 같은 색으로 잇고, 창 테두리는 구분선 색을 그 위에 섞어 그린다(`lib/window/title_bar_style.dart`, `windows/runner/title_bar.*`). 제목은 숨기고 첫 화면 앱 바에 아이콘과 앱 이름을 둔다(`lib/window/app_bar_title.dart`). `main.cpp`가 창 제목으로 이미 떠 있는 창을 찾으므로 창 제목은 앱 이름 그대로 둔다. `FocusTint`는 다시 넣지 않는다.
